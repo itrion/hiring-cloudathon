@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "screenrun-api"
+version = "0.1.0"
+description = "Technical Screening API Runner (MVP)"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110,<1.0",
+  "uvicorn[standard]>=0.24",
+  "pydantic>=1.10,<2.0",
+  "openai>=1.6",
+]
+
+[project.optional-dependencies]
+dev = ["ruff", "pytest"]
+
+[tool.uvicorn]
+factory = false
+
+[tool.hatch.build.targets.wheel]
+packages = ["screenrun_api"]
